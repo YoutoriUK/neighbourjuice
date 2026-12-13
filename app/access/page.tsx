@@ -3,6 +3,7 @@
 import { useLang } from "@/lib/i18n";
 import { copy, site } from "@/lib/content";
 import InstagramIcon from "@/app/components/InstagramIcon";
+import TikTokIcon from "@/app/components/TikTokIcon";
 
 export default function AccessPage() {
   const { lang } = useLang();
@@ -40,16 +41,28 @@ export default function AccessPage() {
 
           <div className="border-t border-line pt-6">
             <p className="text-xs uppercase tracking-widest text-muted/70 mb-3">{a.labels.sns}</p>
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Instagram ${site.instagramHandle}`}
-              className="inline-flex items-center gap-2 text-green-deep hover:text-green transition-colors"
-            >
-              <InstagramIcon className="h-7 w-7" />
-              <span className="text-sm font-medium">{site.instagramHandle}</span>
-            </a>
+            <div className="flex flex-col gap-3">
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram ${site.instagramHandle}`}
+                className="inline-flex items-center gap-2 text-green-deep hover:text-green transition-colors"
+              >
+                <InstagramIcon className="h-7 w-7" />
+                <span className="text-sm font-medium">{site.instagramHandle}</span>
+              </a>
+              <a
+                href={site.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`TikTok ${site.tiktokHandle}`}
+                className="inline-flex items-center gap-2 text-green-deep hover:text-green transition-colors"
+              >
+                <TikTokIcon className="h-7 w-7" />
+                <span className="text-sm font-medium">{site.tiktokHandle}</span>
+              </a>
+            </div>
           </div>
         </div>
 
