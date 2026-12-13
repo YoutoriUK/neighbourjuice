@@ -1,0 +1,631 @@
+[
+  {
+    "key": "shakes",
+    "title": {
+      "ja": "シェイク",
+      "en": "Shakes"
+    },
+    "layout": "list",
+    "accent": "#c85a7c",
+    "items": [
+      {
+        "name": "Coffee Banana",
+        "ja": "コーヒーバナナ",
+        "desc": "Espresso / Banana / Agave / Oat Milk",
+        "price": "¥880",
+        "ing": [
+          "banana"
+        ]
+      },
+      {
+        "name": "Matcha Banana",
+        "ja": "抹茶バナナ",
+        "desc": "Matcha / Banana / Peanut Butter / Honey / Oat Milk",
+        "price": "¥880",
+        "ing": [
+          "banana"
+        ]
+      },
+      {
+        "name": "Komazawa Shake",
+        "ja": "駒沢シェイク",
+        "desc": "Avocado / Banana / Dates / Agave / Oat Milk",
+        "price": "¥980",
+        "ing": [
+          "avocado",
+          "banana"
+        ]
+      },
+      {
+        "name": "Notting Hill",
+        "ja": "ノッティングヒルの恋人",
+        "desc": "Strawberry / Banana / Choco Powder / Almond Milk",
+        "price": "¥980",
+        "ing": [
+          "strawberry",
+          "banana"
+        ]
+      },
+      {
+        "name": "Neighbour Shake",
+        "ja": "ネイバーシェイク",
+        "desc": "Strawberry / Blueberry / Banana / Agave / Milk",
+        "price": "¥980",
+        "ing": [
+          "strawberry",
+          "blueberry",
+          "banana"
+        ]
+      },
+      {
+        "name": "Traore Mode",
+        "ja": "トラオレモード",
+        "desc": "Banana / Dates / Peanut Butter / Vanilla Protein / Oat Milk",
+        "price": "¥1,180",
+        "ing": [
+          "banana"
+        ]
+      },
+      {
+        "name": "Choco Boost",
+        "ja": "チョコブースト",
+        "desc": "Avocado / Banana / Vanilla Protein / Choco Powder / Almond Milk",
+        "price": "¥1,180",
+        "ing": [
+          "avocado",
+          "banana"
+        ]
+      },
+      {
+        "name": "North London Derby",
+        "ja": "ノースロンドンダービー",
+        "desc": "Avocado / Strawberry / Banana / Vanilla Protein / Milk",
+        "price": "¥1,280",
+        "ing": [
+          "avocado",
+          "strawberry",
+          "banana"
+        ]
+      },
+      {
+        "name": "Matcha Friends",
+        "ja": "抹茶フレンズ",
+        "desc": "Matcha / Vanilla Protein / Banana / Choco Powder / Oat Milk",
+        "price": "¥1,280",
+        "ing": [
+          "banana"
+        ]
+      },
+      {
+        "name": "Brown Sugar & Kinako Protein",
+        "ja": "黒蜜きなこプロテイン",
+        "desc": "Kuromitsu / Kinako / Vanilla Protein / Banana / Oat Milk",
+        "price": "¥1,280",
+        "ing": [
+          "banana"
+        ]
+      }
+    ],
+    "note": {
+      "ja": "16oz (475ml)",
+      "en": "16oz (475ml)"
+    },
+    "fruit": true,
+    "footnotes": [
+      {
+        "ja": "※ プロテイン追加 +¥200",
+        "en": "※ Extra Protein +¥200"
+      }
+    ]
+  },
+  {
+    "key": "juices",
+    "title": {
+      "ja": "ジュース",
+      "en": "Juices"
+    },
+    "layout": "list",
+    "accent": "#4f9d82",
+    "items": [
+      {
+        "name": "Take It Easy",
+        "ja": "テイク イット イージー",
+        "desc": "Carrot / Ginger / Apple",
+        "ing": [
+          "carrot",
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Fitzroy",
+        "ja": "フィッツロイ",
+        "desc": "Grapefruit / Ginger / Apple",
+        "ing": [
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Mexico City",
+        "ja": "メキシコシティ",
+        "desc": "Mint / Ginger / Apple",
+        "ing": [
+          "mint",
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Strawberry Starlight",
+        "ja": "ストロベリー・スターライト",
+        "desc": "Strawberry / Ginger / Apple",
+        "ing": [
+          "strawberry",
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Pink Punch",
+        "ja": "ピンク・パンチ",
+        "desc": "Strawberry / Pineapple / Apple",
+        "ing": [
+          "strawberry",
+          "pineapple",
+          "apple"
+        ]
+      },
+      {
+        "name": "Morning in Barcelona",
+        "ja": "バルセロナの朝",
+        "desc": "Strawberry / Banana / Apple",
+        "ing": [
+          "strawberry",
+          "banana",
+          "apple"
+        ]
+      },
+      {
+        "name": "Veggie Life",
+        "ja": "ベジー・ライフ",
+        "desc": "Carrot / Orange / Lemon",
+        "ing": [
+          "carrot",
+          "orange"
+        ]
+      },
+      {
+        "name": "Sainsberry's",
+        "ja": "セインズベリーズ",
+        "desc": "Strawberry / Blueberry / Apple",
+        "ing": [
+          "strawberry",
+          "blueberry",
+          "apple"
+        ]
+      },
+      {
+        "name": "Forest Fruits",
+        "ja": "フォレスト・フルーツ",
+        "desc": "Blueberry / Banana / Apple",
+        "ing": [
+          "blueberry",
+          "banana",
+          "apple"
+        ]
+      },
+      {
+        "name": "Clean Break",
+        "ja": "クリーン・ブレイク",
+        "desc": "Orange / Mint / Aloe Water",
+        "ing": [
+          "orange",
+          "mint"
+        ]
+      },
+      {
+        "name": "The Girl from Ipanema",
+        "ja": "イパネマの娘",
+        "desc": "Orange / Banana / Mint",
+        "ing": [
+          "orange",
+          "banana",
+          "mint"
+        ]
+      },
+      {
+        "name": "Spice Up",
+        "ja": "スパイス・アップ",
+        "desc": "Orange / Carrot / Ginger",
+        "ing": [
+          "orange",
+          "carrot",
+          "ginger"
+        ]
+      },
+      {
+        "name": "Komazawa Forest",
+        "ja": "駒沢の森",
+        "desc": "Spinach / Pineapple / Apple",
+        "ing": [
+          "spinach",
+          "pineapple",
+          "apple"
+        ]
+      },
+      {
+        "name": "Portobello",
+        "ja": "ポートベロー",
+        "desc": "Carrot / Beetroot / Apple",
+        "ing": [
+          "carrot",
+          "beetroot",
+          "apple"
+        ]
+      },
+      {
+        "name": "Amsterdam Holiday",
+        "ja": "アムスの休日",
+        "desc": "Beetroot / Avocado / Apple",
+        "ing": [
+          "beetroot",
+          "avocado",
+          "apple"
+        ]
+      },
+      {
+        "name": "Shinrinyoku",
+        "ja": "森林浴",
+        "desc": "Spinach / Celery / Apple",
+        "ing": [
+          "spinach",
+          "apple"
+        ]
+      },
+      {
+        "name": "Green Day",
+        "ja": "グリーン・デイ",
+        "desc": "Spinach / Lemon / Apple",
+        "ing": [
+          "spinach",
+          "apple"
+        ]
+      },
+      {
+        "name": "Bethnal Green",
+        "ja": "ベスナル・グリーン",
+        "desc": "Cucumber / Kale / Celery",
+        "ing": []
+      },
+      {
+        "name": "100% Orange Juice",
+        "ja": "100% オレンジジュース",
+        "desc": "Orange",
+        "ing": [
+          "orange"
+        ],
+        "tag": {
+          "ja": "12ozのみ",
+          "en": "12oz only"
+        }
+      },
+      {
+        "name": "100% Celery Juice",
+        "ja": "100% セロリジュース",
+        "desc": "Celery",
+        "ing": [],
+        "tag": {
+          "ja": "12ozのみ",
+          "en": "12oz only"
+        }
+      }
+    ],
+    "note": {
+      "ja": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080",
+      "en": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080"
+    },
+    "fruit": true,
+    "footnotes": [
+      {
+        "ja": "※ 追加トッピング +¥100 each",
+        "en": "※ Extra Ingredients +¥100 each"
+      }
+    ]
+  },
+  {
+    "key": "special",
+    "title": {
+      "ja": "スペシャルジュース",
+      "en": "Special Juices"
+    },
+    "layout": "list",
+    "accent": "#f2a33c",
+    "items": [
+      {
+        "name": "Hangover",
+        "ja": "ハングオーバー",
+        "desc": "Carrot / Orange / Lemon / Ginger / Apple",
+        "ing": [
+          "carrot",
+          "orange",
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Traditional Vegetable Juice",
+        "ja": "昔ながらの野菜ジュース",
+        "desc": "Carrot / Spinach / Lemon / Celery / Apple",
+        "ing": [
+          "carrot",
+          "spinach",
+          "apple"
+        ]
+      },
+      {
+        "name": "Copacabana",
+        "ja": "コパカバーナ",
+        "desc": "Strawberry / Ginger / Apple / Banana / Pineapple",
+        "ing": [
+          "strawberry",
+          "ginger",
+          "apple",
+          "banana",
+          "pineapple"
+        ]
+      },
+      {
+        "name": "Miracle of Istanbul",
+        "ja": "イスタンブールの奇跡",
+        "desc": "Beetroot / Carrot / Ginger / Celery / Apple",
+        "ing": [
+          "beetroot",
+          "carrot",
+          "ginger",
+          "apple"
+        ]
+      },
+      {
+        "name": "Heisenberg",
+        "ja": "ハイゼンベルク",
+        "desc": "Cucumber / Celery / Lemon / Grapefruit / Aloe Water",
+        "ing": []
+      }
+    ],
+    "note": {
+      "ja": "16oz (475ml) ¥1,280",
+      "en": "16oz (475ml) ¥1,280"
+    },
+    "fruit": true
+  },
+  {
+    "key": "shots",
+    "title": {
+      "ja": "ジンジャーショット",
+      "en": "Ginger Shots"
+    },
+    "layout": "names",
+    "accent": "#e0612f",
+    "items": [
+      {
+        "name": "Ginger Apple Shot",
+        "ja": "ジンジャー・アップル",
+        "price": "¥380"
+      },
+      {
+        "name": "Ginger Lemon Shot",
+        "ja": "ジンジャー・レモン",
+        "price": "¥380"
+      },
+      {
+        "name": "Turmeric Shot",
+        "ja": "ターメリック",
+        "price": "¥380"
+      },
+      {
+        "name": "Cayenne Shot",
+        "ja": "カイエン",
+        "price": "¥380"
+      }
+    ],
+    "note": {
+      "ja": "¥380",
+      "en": "¥380"
+    }
+  },
+  {
+    "key": "coffee",
+    "title": {
+      "ja": "コーヒー",
+      "en": "Coffee"
+    },
+    "layout": "hotice",
+    "accent": "#7a5a3c",
+    "items": [
+      {
+        "name": "Neighbour's Filter",
+        "ja": "ネイバーズフィルター",
+        "desc": "V60 Pour Over",
+        "hot": "¥650",
+        "ice": "¥700"
+      },
+      {
+        "name": "Cold Brew",
+        "ja": "コールドブリュー",
+        "hot": "—",
+        "ice": "¥650"
+      },
+      {
+        "name": "Long Black",
+        "ja": "ロングブラック",
+        "hot": "¥550",
+        "ice": "¥600"
+      },
+      {
+        "name": "Latte",
+        "ja": "ラテ",
+        "hot": "¥650",
+        "ice": "¥650"
+      },
+      {
+        "name": "Cappuccino",
+        "ja": "カプチーノ",
+        "hot": "¥650",
+        "ice": "¥650"
+      },
+      {
+        "name": "Flat White",
+        "ja": "フラットホワイト",
+        "hot": "¥700",
+        "ice": "¥700"
+      },
+      {
+        "name": "Macchiato",
+        "ja": "マキアート",
+        "hot": "¥500",
+        "ice": "¥500"
+      },
+      {
+        "name": "Piccolo Latte",
+        "ja": "ピッコロラテ",
+        "hot": "¥550",
+        "ice": "¥550"
+      },
+      {
+        "name": "Babyccino",
+        "ja": "ベビチーノ",
+        "hot": "¥200",
+        "ice": "¥200"
+      },
+      {
+        "name": "Hot Chocolate",
+        "ja": "ホットチョコレート",
+        "hot": "¥650",
+        "ice": "—"
+      },
+      {
+        "name": "Mocha",
+        "ja": "モカ",
+        "hot": "¥700",
+        "ice": "¥750"
+      },
+      {
+        "name": "Espresso",
+        "ja": "エスプレッソ",
+        "desc": "Single ¥350 / Double ¥450",
+        "hot": "",
+        "ice": ""
+      },
+      {
+        "name": "Vanilla Latte",
+        "ja": "バニララテ",
+        "hot": "¥700",
+        "ice": "¥750"
+      },
+      {
+        "name": "Salted Caramel Latte",
+        "ja": "ソルティキャラメルラテ",
+        "hot": "¥700",
+        "ice": "¥750"
+      },
+      {
+        "name": "Matcha Latte",
+        "ja": "抹茶ラテ",
+        "hot": "¥700",
+        "ice": "¥700"
+      },
+      {
+        "name": "Vanilla Matcha Latte",
+        "ja": "バニラ抹茶ラテ",
+        "hot": "¥750",
+        "ice": "¥800"
+      },
+      {
+        "name": "Turmeric Spice Latte",
+        "ja": "ターメリックスパイスラテ",
+        "desc": "Turmeric / Ginger / Cinnamon / Honey / Black Pepper / Milk",
+        "hot": "¥700",
+        "ice": "¥750"
+      },
+      {
+        "name": "Black Latte",
+        "ja": "ブラックラテ",
+        "desc": "Charcoal / Milk",
+        "hot": "¥700",
+        "ice": "¥700"
+      },
+      {
+        "name": "Pink Latte",
+        "ja": "ピンクラテ",
+        "desc": "Beetroot Powder / Honey / Milk",
+        "hot": "¥700",
+        "ice": "¥750"
+      },
+      {
+        "name": "Chai Latte",
+        "ja": "チャイラテ",
+        "desc": "Chai Tea / Honey / Milk / Cardamom / Cinnamon / Ginger",
+        "hot": "¥750",
+        "ice": "¥800"
+      }
+    ],
+    "footnotes": [
+      {
+        "ja": "※ ミルク変更（オーツ / アーモンド / 豆乳 / ココナッツ 他）+¥100",
+        "en": "※ Alternative Milk (Oat, Almond, Soy, Coconut…) +¥100"
+      },
+      {
+        "ja": "※ エスプレッソ追加 +¥100 ／ デカフェに変更 +¥50",
+        "en": "※ Extra Shot +¥100 / Decaf +¥50"
+      }
+    ]
+  },
+  {
+    "key": "tea",
+    "title": {
+      "ja": "ティー",
+      "en": "Tea"
+    },
+    "layout": "names",
+    "accent": "#6f8f5a",
+    "items": [
+      {
+        "name": "Chamomile Tea",
+        "ja": "カモミール"
+      },
+      {
+        "name": "English Breakfast Tea",
+        "ja": "イングリッシュブレックファスト"
+      },
+      {
+        "name": "Earl Grey Tea",
+        "ja": "アールグレイ"
+      },
+      {
+        "name": "Darjeeling Tea",
+        "ja": "ダージリン"
+      },
+      {
+        "name": "Rooibos Tea",
+        "ja": "ルイボス"
+      },
+      {
+        "name": "Green Tea",
+        "ja": "緑茶"
+      },
+      {
+        "name": "Chai Tea",
+        "ja": "チャイ"
+      },
+      {
+        "name": "Ginger Tea",
+        "ja": "ジンジャー"
+      }
+    ],
+    "note": {
+      "ja": "Hot ¥550 / Ice ¥600",
+      "en": "Hot ¥550 / Ice ¥600"
+    }
+  }
+]

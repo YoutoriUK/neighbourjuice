@@ -5,7 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "menu": "node scripts/build-menu.mjs",
+    "menu:seed": "node --experimental-strip-types scripts/seed-menu-xlsx.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
