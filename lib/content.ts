@@ -394,7 +394,7 @@ export const copy: Record<Lang, Dict> = {
     },
     accessTeaser: {
       heading: "お店に行く / 届ける",
-      body: "駒沢の窓口でできたてを。お家には Uber Eats でお届けします。",
+      body: "駒沢の窓口でできたてを。おうちには Uber Eats で。ぜひともお気軽に。",
       cta: "アクセスを見る",
     },
     menuPage: {
@@ -471,7 +471,7 @@ export const copy: Record<Lang, Dict> = {
     },
     accessTeaser: {
       heading: "Visit or get it delivered",
-      body: "Drop by our Komazawa window for the freshest cup, or order in via Uber Eats.",
+      body: "Drop by our Komazawa window for the freshest cup, or get it home via Uber Eats. Come say hello.",
       cta: "See access",
     },
     menuPage: {
