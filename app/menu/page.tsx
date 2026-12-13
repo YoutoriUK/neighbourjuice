@@ -225,13 +225,18 @@ function Section({
 }) {
   return (
     <section>
-      <div className="flex items-baseline gap-3 mb-3">
-        <span className="inline-block h-3 w-3 rounded-full shrink-0" style={{ background: section.accent }} />
-        <h2 className="text-xl md:text-2xl font-bold text-green">{bi(section.title)}</h2>
+      <div className="mb-3">
+        <div className="flex items-baseline gap-3">
+          <span className="inline-block h-3 w-3 rounded-full shrink-0" style={{ background: section.accent }} />
+          <h2 className="text-xl md:text-2xl font-bold text-green">{bi(section.title)}</h2>
+          {section.note && (
+            <span className="hidden sm:inline whitespace-nowrap text-xs sm:text-sm text-muted/90 font-medium">{bi(section.note)}</span>
+          )}
+          <span className="flex-1 h-px bg-line self-center" />
+        </div>
         {section.note && (
-          <span className="text-xs sm:text-sm text-muted/90 font-medium">{bi(section.note)}</span>
+          <p className="sm:hidden mt-1 pl-6 text-xs text-muted/90 font-medium">{bi(section.note)}</p>
         )}
-        <span className="flex-1 h-px bg-line self-center" />
       </div>
 
       {section.layout === "hotice" ? (
