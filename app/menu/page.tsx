@@ -19,6 +19,7 @@ export default function MenuPage() {
 
   const [cat, setCat] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
+  const [filterOpen, setFilterOpen] = useState(false);
   const fruitActive = selected.length > 0;
 
   const toggleFruit = (key: string) =>
@@ -44,62 +45,31 @@ export default function MenuPage() {
   }
 
   const count = secs.reduce((n, s) => n + s.items.length, 0);
+  const activeCount = (cat ? 1 : 0) + selected.length;
   const catIsFruit = !cat || !!menu.find((s) => s.key === cat)?.fruit;
   const showNoMatch = fruitActive && catIsFruit && secs.length === 0;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 py-5 md:py-7">
+    <div className="mx-auto max-w-6xl px-5 py-5 pb-28 md:py-7 md:pb-7">
       <header className="mb-4">
         <h1 className="text-2xl md:text-3xl font-bold text-green">{t.title}</h1>
       </header>
 
       <div className="grid gap-5 lg:grid-cols-[210px_1fr] lg:gap-8">
         {/* ── Filter sidebar ─────────────────────── */}
-        <aside className="lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-1">
+        <aside className="hidden lg:block lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto lg:pr-1">
           <div className="rounded-3xl border border-line bg-cream p-4 sm:p-5">
-            {/* Categories */}
-            <p className="px-1 text-[11px] font-semibold uppercase tracking-widest text-muted/70 mb-2.5">
-              {t.categoryLabel}
-            </p>
-            <div className="flex flex-wrap lg:flex-nowrap lg:flex-col gap-1.5">
-              <CatBtn label={t.allLabel} selected={!cat} onClick={() => setCat(null)} />
-              {menu.map((s) => (
-                <CatBtn
-                  key={s.key}
-                  accent={s.accent}
-                  label={bi(s.title)}
-                  selected={cat === s.key}
-                  onClick={() => setCat(cat === s.key ? null : s.key)}
-                />
-              ))}
-            </div>
-
-            {/* Ingredient filter */}
-            <div className="mt-5 pt-5 border-t border-line">
-              <div className="flex items-center justify-between gap-2 px-1 mb-3">
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-muted/70">
-                  {t.filterLabel}
-                </p>
-                {fruitActive && (
-                  <button
-                    onClick={() => setSelected([])}
-                    className="text-[11px] font-semibold text-green hover:text-green-deep transition-colors"
-                  >
-                    ✕ {t.clear}
-                  </button>
-                )}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {fruits.map((f) => (
-                  <FruitChip
-                    key={f.key}
-                    label={`${f.emoji} ${f.label[lang]}`}
-                    selected={selected.includes(f.key)}
-                    onClick={() => toggleFruit(f.key)}
-                  />
-                ))}
-              </div>
-            </div>
+            <FilterPanel
+              t={t}
+              cat={cat}
+              setCat={setCat}
+              selected={selected}
+              setSelected={setSelected}
+              toggleFruit={toggleFruit}
+              fruitActive={fruitActive}
+              bi={bi}
+              lang={lang}
+            />
           </div>
         </aside>
 
@@ -143,6 +113,56 @@ export default function MenuPage() {
           )}
         </div>
       </div>
+
+      {/* ── Mobile: floating filter button + bottom sheet ── */}
+      <button
+        onClick={() => setFilterOpen(true)}
+        className="lg:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-40 inline-flex items-center gap-2 rounded-full bg-green px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-green-deep/30"
+      >
+        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M3 5h18M6 12h12M10 19h4" />
+        </svg>
+        {lang === "ja" ? "絞り込み" : "Filter"}
+        {activeCount > 0 && (
+          <span className="inline-flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-bold text-green">
+            {activeCount}
+          </span>
+        )}
+      </button>
+
+      {filterOpen && (
+        <div className="lg:hidden fixed inset-0 z-50">
+          <button
+            aria-label="閉じる"
+            onClick={() => setFilterOpen(false)}
+            className="absolute inset-0 bg-black/40"
+          />
+          <div className="absolute inset-x-0 bottom-0 max-h-[82vh] overflow-y-auto rounded-t-3xl bg-bg px-5 pt-3 pb-8 shadow-2xl">
+            <div className="mx-auto mb-4 h-1.5 w-10 rounded-full bg-line" />
+            <div className="mb-4 flex items-center justify-between">
+              <p className="text-base font-bold text-green-deep">{lang === "ja" ? "絞り込み" : "Filter"}</p>
+              <button onClick={() => setFilterOpen(false)} className="px-2 py-1 text-lg leading-none text-muted/80">✕</button>
+            </div>
+            <FilterPanel
+              t={t}
+              cat={cat}
+              setCat={setCat}
+              selected={selected}
+              setSelected={setSelected}
+              toggleFruit={toggleFruit}
+              fruitActive={fruitActive}
+              bi={bi}
+              lang={lang}
+            />
+            <button
+              onClick={() => setFilterOpen(false)}
+              className="mt-6 w-full rounded-full bg-green py-3.5 text-sm font-semibold text-white"
+            >
+              {lang === "ja" ? `${count}件を見る` : `Show ${count} drinks`}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -342,5 +362,73 @@ function Names({
         </li>
       ))}
     </ul>
+  );
+}
+
+function FilterPanel({
+  t,
+  cat,
+  setCat,
+  selected,
+  setSelected,
+  toggleFruit,
+  fruitActive,
+  bi,
+  lang,
+}: {
+  t: ReturnType<typeof copyMenu>;
+  cat: string | null;
+  setCat: (v: string | null) => void;
+  selected: string[];
+  setSelected: (v: string[]) => void;
+  toggleFruit: (key: string) => void;
+  fruitActive: boolean;
+  bi: (b: Bi) => string;
+  lang: Lang;
+}) {
+  return (
+    <>
+      <p className="px-1 text-[11px] font-semibold uppercase tracking-widest text-muted/70 mb-2.5">
+        {t.categoryLabel}
+      </p>
+      <div className="flex flex-wrap lg:flex-nowrap lg:flex-col gap-1.5">
+        <CatBtn label={t.allLabel} selected={!cat} onClick={() => setCat(null)} />
+        {menu.map((s) => (
+          <CatBtn
+            key={s.key}
+            accent={s.accent}
+            label={bi(s.title)}
+            selected={cat === s.key}
+            onClick={() => setCat(cat === s.key ? null : s.key)}
+          />
+        ))}
+      </div>
+
+      <div className="mt-5 pt-5 border-t border-line">
+        <div className="flex items-center justify-between gap-2 px-1 mb-3">
+          <p className="text-[11px] font-semibold uppercase tracking-widest text-muted/70">
+            {t.filterLabel}
+          </p>
+          {fruitActive && (
+            <button
+              onClick={() => setSelected([])}
+              className="text-[11px] font-semibold text-green hover:text-green-deep transition-colors"
+            >
+              ✕ {t.clear}
+            </button>
+          )}
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {fruits.map((f) => (
+            <FruitChip
+              key={f.key}
+              label={`${f.emoji} ${f.label[lang]}`}
+              selected={selected.includes(f.key)}
+              onClick={() => toggleFruit(f.key)}
+            />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
