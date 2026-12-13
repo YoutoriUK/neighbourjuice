@@ -65,8 +65,7 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/80 to-green/55 md:hidden" />
           </div>
           <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center">
-            <p className="text-xs uppercase tracking-[0.25em] text-citrus font-semibold">{t.story.eyebrow}</p>
-            <h2 className="mt-4 text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <div>
               <Link
