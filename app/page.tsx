@@ -1,69 +1,121 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { useLang } from "@/lib/i18n";
+import { copy, site } from "@/lib/content";
+import CloudBubble from "@/app/components/CloudBubble";
 
 export default function Home() {
+  const { lang } = useLang();
+  const t = copy[lang];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div>
+      {/* ── Hero ─────────────────────────────────── */}
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+        <img
+          src="/img/cups-window.jpg"
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <div
+          className="absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(20,42,32,0.45) 0%, rgba(20,42,32,0.33) 42%, rgba(20,42,32,0.6) 100%)",
+          }}
+        />
+        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-24 sm:pt-24 lg:pt-28">
+          <div className="max-w-2xl mx-auto text-center">
+            <div className="relative inline-block">
+              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2">
+                <CloudBubble>{t.hero.tagline}</CloudBubble>
+              </span>
+              <h1 className="wordmark text-white text-[2.3rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
+                Neighbour Juice
+              </h1>
+            </div>
+
+            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
+              <Link
+                href="/menu"
+                className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
+              >
+                {t.hero.ctaMenu}
+              </Link>
+              <a
+                href={site.uberEats}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex justify-center rounded-full bg-[#15271a]/80 ring-1 ring-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#15271a] transition-colors"
+              >
+                {t.hero.ctaOrder}
+              </a>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* ── About / Story band ───────────────────── */}
+      <section className="bg-green text-cream">
+        <div className="mx-auto max-w-6xl grid md:grid-cols-2 items-stretch">
+          <div className="order-2 md:order-1 px-6 sm:px-10 py-14 md:py-20 flex flex-col justify-center">
+            <p className="text-xs uppercase tracking-[0.25em] text-citrus font-semibold">{t.story.eyebrow}</p>
+            <h2 className="mt-4 text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
+            <p className="mt-5 text-cream/90 leading-relaxed max-w-md">{t.story.body}</p>
+            <div>
+              <Link
+                href="/about"
+                className="mt-7 inline-flex rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors"
+              >
+                {t.story.cta}
+              </Link>
+            </div>
+          </div>
+          <div className="order-1 md:order-2 min-h-[320px] md:min-h-0">
+            <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover" />
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* ── Instagram + Access ───────────────────── */}
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20 grid gap-6 md:grid-cols-2">
+        <a
+          href={site.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative overflow-hidden rounded-3xl border border-line"
+        >
+          <img
+            src="/img/hero-strawberry.jpg"
+            alt=""
+            className="h-56 sm:h-64 w-full object-cover object-[35%_60%] transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/10" />
+          <div className="absolute inset-0 p-7 flex flex-col justify-end text-white">
+            <p className="text-xl font-bold">{t.igBlock.heading}</p>
+            <p className="mt-1.5 text-sm text-white/85 max-w-xs">{t.igBlock.body}</p>
+            <span className="mt-3 text-sm font-semibold text-citrus">{t.igBlock.cta} →</span>
+          </div>
+        </a>
+
+        <Link
+          href="/access"
+          className="group relative overflow-hidden rounded-3xl border border-line"
+        >
+          <img
+            src="/img/storefront.jpg"
+            alt=""
+            className="h-56 sm:h-64 w-full object-cover object-[50%_30%] transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/10" />
+          <div className="absolute inset-0 p-7 flex flex-col justify-end text-white">
+            <p className="text-xl font-bold">{t.accessTeaser.heading}</p>
+            <p className="mt-1.5 text-sm text-white/85 max-w-xs">{t.accessTeaser.body}</p>
+            <span className="mt-3 text-sm font-semibold text-citrus">{t.accessTeaser.cta} →</span>
+          </div>
+        </Link>
+      </section>
     </div>
   );
 }

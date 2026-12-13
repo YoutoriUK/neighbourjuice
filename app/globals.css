@@ -1,26 +1,64 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #faf8f1;
+  --fg: #2b2b26;
+  --muted: #6f6f64;
+  --green: #709174;        /* ロゴのグリーン */
+  --green-deep: #3a5640;   /* ロゴ同系の濃色 */
+  --mint: #5bbda4;
+  --citrus: #f2a33c;
+  --berry: #c85a7c;
+  --cream: #fffdf8;
+  --line: rgba(58, 86, 64, 0.14);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-green: var(--green);
+  --color-green-deep: var(--green-deep);
+  --color-mint: var(--mint);
+  --color-citrus: var(--citrus);
+  --color-berry: var(--berry);
+  --color-cream: var(--cream);
+  --color-line: var(--line);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  line-height: 1.3;
+}
+
+/* Brand wordmark — matches the Neighbour Juice logo (Helvetica/Arial-style grotesque) */
+.wordmark {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Kaku Gothic ProN", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.komazawa {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+
+::selection {
+  background: var(--citrus);
+  color: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
