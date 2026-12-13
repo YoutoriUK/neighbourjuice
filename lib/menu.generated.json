@@ -106,17 +106,17 @@
         ]
       }
     ],
-    "note": {
-      "ja": "16oz (475ml)",
-      "en": "16oz (475ml)"
-    },
     "fruit": true,
     "footnotes": [
       {
         "ja": "※ プロテイン追加 +¥200",
         "en": "※ Extra Protein +¥200"
       }
-    ]
+    ],
+    "note": {
+      "ja": "16oz (475ml)",
+      "en": "16oz (475ml)"
+    }
   },
   {
     "key": "juices",
@@ -321,17 +321,17 @@
         }
       }
     ],
-    "note": {
-      "ja": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080",
-      "en": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080"
-    },
     "fruit": true,
     "footnotes": [
       {
         "ja": "※ 追加トッピング +¥100 each",
         "en": "※ Extra Ingredients +¥100 each"
       }
-    ]
+    ],
+    "note": {
+      "ja": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080",
+      "en": "12oz (350ml) ¥880 / 16oz (475ml) ¥1,080"
+    }
   },
   {
     "key": "special",
@@ -393,11 +393,11 @@
         "ing": []
       }
     ],
+    "fruit": true,
     "note": {
       "ja": "16oz (475ml) ¥1,280",
       "en": "16oz (475ml) ¥1,280"
-    },
-    "fruit": true
+    }
   },
   {
     "key": "shots",
