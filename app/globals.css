@@ -28,16 +28,35 @@
   --font-body: var(--font-body);
 }
 
+html {
+  -webkit-text-size-adjust: 100%;   /* iOS が横向きで本文を勝手に拡大しない */
+}
+
 body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-body), system-ui, -apple-system, sans-serif;
-  line-height: 1.75;
+  line-height: 1.8;
+  /* 日本語の約物（、。「」）まわりの間延びを詰めて、きれいに組む */
+  font-feature-settings: "palt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: break-word;
+}
+
+/* 本文（段落）は少しだけ字間をあけて読みやすく。約物のぶら下げで端を揃える */
+p {
+  letter-spacing: 0.01em;
+  text-wrap: pretty;
+  hanging-punctuation: allow-end;
 }
 
 h1, h2, h3, h4 {
   font-family: var(--font-display), var(--font-body), sans-serif;
-  line-height: 1.3;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  text-wrap: balance;   /* 見出しの折り返しを均等にして“ぽつん”を防ぐ */
 }
 
 /* Brand wordmark — matches the Neighbour Juice logo (Helvetica/Arial-style grotesque) */

@@ -23,7 +23,7 @@ export default function AboutPage() {
     <div>
       <header className="mx-auto max-w-4xl px-5 pt-12 md:pt-16">
         <h1 className="text-3xl md:text-4xl font-bold text-green">{t.aboutPage.title}</h1>
-        <p className="mt-4 text-muted md:whitespace-nowrap">{t.aboutPage.lead}</p>
+        <p className="mt-4 text-[15px] sm:text-base text-muted md:whitespace-nowrap">{t.aboutPage.lead}</p>
       </header>
 
       <section className="mx-auto max-w-4xl px-5 pt-10 md:pt-14">
@@ -31,7 +31,7 @@ export default function AboutPage() {
           <div>
             <div className="h-1 w-10 rounded-full bg-citrus mb-4" />
             <h2 className="text-xl md:text-2xl font-bold text-green">{story.heading}</h2>
-            <p className="mt-3 text-muted leading-relaxed">{story.body}</p>
+            <p className="mt-3 text-[15px] sm:text-base text-muted">{story.body}</p>
           </div>
           <div className="mx-auto w-full max-w-[280px]">
             <video
@@ -50,17 +50,12 @@ export default function AboutPage() {
         {t.aboutPage.sections.map((s, i) => (
           <section
             key={i}
-            className={`grid gap-6 md:gap-10 md:grid-cols-2 items-center ${
-              i % 2 === 1 ? "md:[&>*:first-child]:order-2" : ""
-            }`}
+            className="grid gap-6 md:gap-10 md:grid-cols-2 items-center"
           >
-            <div className="overflow-hidden rounded-3xl border border-line">
-              <img src={sectionImages[i % sectionImages.length]} alt="" className="aspect-[4/3] w-full object-cover" />
-            </div>
-            <div>
+            <div className={i % 2 === 0 ? "md:order-2" : "md:order-1"}>
               <div className="h-1 w-10 rounded-full bg-citrus mb-4" />
               <h2 className="text-xl md:text-2xl font-bold text-green md:whitespace-nowrap">{s.heading}</h2>
-              <p className="mt-3 text-muted leading-relaxed">
+              <p className="mt-3 text-[15px] sm:text-base text-muted">
                 {s.link && s.body.includes("{{link}}")
                   ? (() => {
                       const [before, after] = s.body.split("{{link}}");
@@ -82,26 +77,29 @@ export default function AboutPage() {
                   : s.body}
               </p>
             </div>
+            <div className={`overflow-hidden rounded-3xl border border-line ${i % 2 === 0 ? "md:order-1" : "md:order-2"}`}>
+              <img src={sectionImages[i % sectionImages.length]} alt="" className="aspect-[4/3] w-full object-cover" />
+            </div>
           </section>
         ))}
       </div>
 
       <div className="mx-auto max-w-4xl px-5 pb-16">
-        <div className="rounded-3xl bg-green text-cream p-8 md:p-10 text-center">
-          <p className="text-lg md:text-xl font-bold">{t.footer.tagline}</p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link href="/menu" className="rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors">
+        <div className="rounded-3xl bg-green text-cream p-7 sm:p-8 md:p-10 text-center">
+          <p className="text-[17px] sm:text-lg md:text-xl font-bold whitespace-nowrap">{t.footer.tagline}</p>
+          <div className="mt-6 flex flex-nowrap md:flex-wrap justify-center gap-2 md:gap-3">
+            <Link href="/menu" className="whitespace-nowrap rounded-full bg-citrus px-4 py-2.5 text-[13px] md:px-6 md:py-3 md:text-sm font-semibold text-green-deep hover:bg-white transition-colors">
               {t.nav.menu}
             </Link>
             <a
               href={site.uberEats}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-green-deep hover:bg-cream transition-colors"
+              className="whitespace-nowrap rounded-full bg-white px-4 py-2.5 text-[13px] md:px-6 md:py-3 md:text-sm font-semibold text-green-deep hover:bg-cream transition-colors"
             >
               {t.nav.order}
             </a>
-            <Link href="/access" className="rounded-full border border-cream/30 px-6 py-3 text-sm font-semibold text-cream hover:bg-cream/10 transition">
+            <Link href="/access" className="whitespace-nowrap rounded-full border border-cream/30 px-4 py-2.5 text-[13px] md:px-6 md:py-3 md:text-sm font-semibold text-cream hover:bg-cream/10 transition">
               {t.nav.access}
             </Link>
           </div>

@@ -61,7 +61,7 @@ export default function MenuPage() {
             <p className="px-1 text-[11px] font-semibold uppercase tracking-widest text-muted/70 mb-2.5">
               {t.categoryLabel}
             </p>
-            <div className="flex lg:flex-col gap-1.5 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 -mx-1 px-1">
+            <div className="flex flex-wrap lg:flex-nowrap lg:flex-col gap-1.5">
               <CatBtn label={t.allLabel} selected={!cat} onClick={() => setCat(null)} />
               {menu.map((s) => (
                 <CatBtn

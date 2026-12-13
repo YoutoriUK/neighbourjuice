@@ -12,11 +12,11 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+      <section className="relative flex min-h-[420px] md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
         <img
           src="/img/cups-window.jpg"
           alt=""
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_55%]"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-top md:object-[50%_55%]"
         />
         <div
           className="absolute inset-0 -z-10"
@@ -31,7 +31,7 @@ export default function Home() {
               <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2">
                 <CloudBubble>{t.hero.tagline}</CloudBubble>
               </span>
-              <h1 className="wordmark text-white text-[2.3rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
+              <h1 className="wordmark text-white text-[2rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
                 Neighbour Juice
               </h1>
             </div>
@@ -58,11 +58,16 @@ export default function Home() {
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
-        <div className="mx-auto max-w-6xl grid md:grid-cols-2 items-stretch">
-          <div className="order-2 md:order-1 px-6 sm:px-10 py-14 md:py-20 flex flex-col justify-center">
+        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[460px] md:min-h-0">
+          {/* Photo: mobile = full-bleed background with scrim; PC = right column */}
+          <div className="order-1 md:order-2 absolute inset-0 md:static md:min-h-0">
+            <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover object-[50%_28%] md:object-center" />
+            <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/80 to-green/55 md:hidden" />
+          </div>
+          <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center">
             <p className="text-xs uppercase tracking-[0.25em] text-citrus font-semibold">{t.story.eyebrow}</p>
             <h2 className="mt-4 text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
-            <p className="mt-5 text-cream/90 leading-relaxed max-w-md">{t.story.body}</p>
+            <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <div>
               <Link
                 href="/about"
@@ -71,9 +76,6 @@ export default function Home() {
                 {t.story.cta}
               </Link>
             </div>
-          </div>
-          <div className="order-1 md:order-2 min-h-[320px] md:min-h-0">
-            <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover" />
           </div>
         </div>
       </section>

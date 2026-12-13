@@ -16,7 +16,16 @@ export default function AccessPage() {
     <div className="mx-auto max-w-5xl px-5 py-14">
       <header className="text-center max-w-2xl mx-auto">
         <h1 className="text-3xl md:text-4xl font-bold text-green">{a.title}</h1>
-        <p className="mt-4 text-muted">{a.lead}</p>
+        <p className="mt-4 text-[15px] sm:text-base text-muted">
+          {a.lead
+            .split(/(?<=[。.!?！？])/)
+            .filter((s) => s.trim())
+            .map((s, i) => (
+              <span key={i} className="inline-block">
+                {s}
+              </span>
+            ))}
+        </p>
       </header>
 
       <div className="mt-12 grid gap-8 md:grid-cols-2">
