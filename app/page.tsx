@@ -43,7 +43,7 @@ export default function Home() {
               </h1>
             </div>
 
-            <p className="mt-3 whitespace-nowrap text-[14px] font-medium uppercase tracking-[0.08em] text-white/85 md:hidden">
+            <p className="mt-1.5 whitespace-nowrap text-[14px] font-medium uppercase tracking-[0.08em] text-white/85 md:hidden">
               - Local Juice &amp; Coffee Stand -
             </p>
 
