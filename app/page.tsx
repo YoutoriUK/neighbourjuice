@@ -47,7 +47,7 @@ export default function Home() {
               - Local Juice &amp; Coffee Stand -
             </p>
 
-            <div className="mt-14 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
+            <div className="mt-20 sm:mt-6 flex flex-col sm:flex-row gap-10 sm:gap-3 sm:items-center sm:justify-center">
               <Link
                 href="/menu"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
