@@ -176,6 +176,7 @@ type Dict = {
   signatures: { heading: string; sub: string; cta: string };
   story: { eyebrow: string; heading: string; body: string; cta: string };
   igBlock: { heading: string; body: string; cta: string };
+  tiktokBlock: { heading: string; body: string; cta: string };
   accessTeaser: { heading: string; body: string; cta: string };
   menuPage: {
     title: string;
@@ -253,6 +254,11 @@ export const copy: Record<Lang, Dict> = {
       body: "新作メニューや営業情報は Instagram で発信中。ぜひフォローしてください。",
       cta: "@neighbourjuice をフォロー",
     },
+    tiktokBlock: {
+      heading: "TikTok",
+      body: "お店の日常やドリンクづくりの様子を TikTok で発信中。ぜひフォローしてください。",
+      cta: "@neighbour.juice をフォロー",
+    },
     accessTeaser: {
       heading: "お店に行く / 届ける",
       body: "駒沢の窓口でできたてを。おうちには Uber Eats で。ぜひともお気軽に。",
@@ -329,6 +335,11 @@ export const copy: Record<Lang, Dict> = {
       heading: "Instagram",
       body: "New drinks and daily updates live on Instagram. Come say hi and follow along.",
       cta: "Follow @neighbourjuice",
+    },
+    tiktokBlock: {
+      heading: "TikTok",
+      body: "Catch our daily shop life and drinks in the making on TikTok. Come follow along!",
+      cta: "Follow @neighbour.juice",
     },
     accessTeaser: {
       heading: "Visit or get it delivered",

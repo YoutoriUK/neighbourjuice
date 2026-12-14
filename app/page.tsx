@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-dvh md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+      <section className="relative flex min-h-[100lvh] md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
         {/* Mobile hero image */}
         <img
           src="/img/top-mobile.jpg"
@@ -69,13 +69,13 @@ export default function Home() {
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
-        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-dvh md:min-h-0">
+        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[100lvh] md:min-h-0">
           {/* Photo: mobile = full-bleed background with scrim; PC = right column */}
           <div className="order-1 md:order-2 absolute inset-0 md:static md:min-h-0">
             <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover object-[50%_28%] md:object-center" />
             <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/80 to-green/55 md:hidden" />
           </div>
-          <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center">
+          <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center items-center text-center md:items-start md:text-left">
             <h2 className="text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <div>
@@ -91,7 +91,7 @@ export default function Home() {
       </section>
 
       {/* ── Instagram + Access ───────────────────── */}
-      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20 grid gap-6 md:grid-cols-2">
+      <section className="mx-auto max-w-6xl px-5 py-16 md:py-20 grid gap-6 md:grid-cols-3">
         <a
           href={site.instagram}
           target="_blank"
@@ -108,6 +108,25 @@ export default function Home() {
             <p className="text-xl font-bold">{t.igBlock.heading}</p>
             <p className="mt-1.5 text-sm text-white/85 max-w-xs">{t.igBlock.body}</p>
             <span className="mt-3 text-sm font-semibold text-citrus">{t.igBlock.cta} →</span>
+          </div>
+        </a>
+
+        <a
+          href={site.tiktok}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative overflow-hidden rounded-3xl border border-line"
+        >
+          <img
+            src="/img/tiktok.jpg"
+            alt=""
+            className="h-56 sm:h-64 w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/10" />
+          <div className="absolute inset-0 p-7 flex flex-col justify-end text-white">
+            <p className="text-xl font-bold">{t.tiktokBlock.heading}</p>
+            <p className="mt-1.5 text-sm text-white/85 max-w-xs">{t.tiktokBlock.body}</p>
+            <span className="mt-3 text-sm font-semibold text-citrus">{t.tiktokBlock.cta} →</span>
           </div>
         </a>
 
