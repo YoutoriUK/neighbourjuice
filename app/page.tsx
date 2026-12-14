@@ -47,10 +47,10 @@ export default function Home() {
               - Local Juice &amp; Coffee Stand -
             </p>
 
-            <div className="mt-[46px] sm:mt-6 flex flex-col sm:flex-row gap-10 sm:gap-3 sm:items-center sm:justify-center">
+            <div className="mt-[46px] sm:mt-6 flex flex-col sm:flex-row items-center gap-10 sm:gap-3 sm:justify-center">
               <Link
                 href="/menu"
-                className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
+                className="inline-flex justify-center w-full max-w-[300px] sm:w-auto sm:max-w-none rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
               >
                 {t.hero.ctaMenu}
               </Link>
@@ -58,7 +58,7 @@ export default function Home() {
                 href={site.uberEats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex justify-center rounded-full bg-[#15271a]/80 ring-1 ring-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#15271a] transition-colors"
+                className="inline-flex justify-center w-full max-w-[300px] sm:w-auto sm:max-w-none rounded-full bg-[#15271a]/80 ring-1 ring-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#15271a] transition-colors"
               >
                 {t.hero.ctaOrder}
               </a>
@@ -78,14 +78,12 @@ export default function Home() {
           <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center items-center text-center md:items-start md:text-left">
             <h2 className="text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
-            <div>
-              <Link
-                href="/about"
-                className="mt-7 inline-flex rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors"
-              >
-                {t.story.cta}
-              </Link>
-            </div>
+            <Link
+              href="/about"
+              className="mt-7 inline-flex justify-center w-full max-w-[300px] sm:w-auto sm:max-w-none rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors"
+            >
+              {t.story.cta}
+            </Link>
           </div>
         </div>
       </section>
