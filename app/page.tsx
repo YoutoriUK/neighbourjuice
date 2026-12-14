@@ -48,11 +48,11 @@ export default function Home() {
               </h1>
             </div>
 
-            <p className="mt-3 whitespace-nowrap text-[11px] sm:text-sm font-medium uppercase tracking-[0.22em] text-white/85">
+            <p className="mt-3 whitespace-nowrap text-[14px] font-medium uppercase tracking-[0.08em] text-white/85 md:hidden">
               - Local Juice &amp; Coffee Stand -
             </p>
 
-            <div className="mt-10 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
+            <div className="mt-14 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
               <Link
                 href="/menu"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
@@ -84,7 +84,8 @@ export default function Home() {
             <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/80 to-green/55 md:hidden" />
           </div>
           <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center">
-            <h2 className="text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
+            <p className="hidden md:block text-xs uppercase tracking-[0.25em] text-citrus font-semibold">{t.story.eyebrow}</p>
+            <h2 className="md:mt-4 text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <div>
               <Link

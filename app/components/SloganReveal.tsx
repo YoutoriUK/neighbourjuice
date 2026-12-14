@@ -2,27 +2,30 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// スクロールすると緑パネルが画面に固定(sticky)されて全画面を覆い、
-// 上の写真が完全に隠れた状態で、スローガンが下からグイッとせり上がる演出。
+// スクロールで緑パネルが画面に固定(sticky)されて全画面を覆い、
+// 覆った瞬間にスローガンが軽くポップして現れる（スクロール追従はしない＝軽い）。
 export default function SloganReveal({ lines }: { lines: string[] }) {
   const ref = useRef<HTMLElement>(null);
-  const [p, setP] = useState(0); // 0〜1 の進捗（固定中のスクロール量）
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setP(1);
+      setShown(true);
       return;
     }
     let raf = 0;
+    let done = false;
     const update = () => {
       raf = 0;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 1;
-      // パネルが画面を完全に覆ってから（上端が画面外=top<=0）テキストを出す
-      const prog = -rect.top / (vh * 0.42);
-      setP(Math.min(1, Math.max(0, prog)));
+      // パネルが画面をほぼ覆ったら一度だけ発火
+      if (!done && rect.top <= vh * 0.18) {
+        setShown(true);
+        done = true;
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
@@ -37,31 +40,27 @@ export default function SloganReveal({ lines }: { lines: string[] }) {
     };
   }, []);
 
-  const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
-
   return (
     // 外側に高さを持たせてスクロール量を確保（この間ずっと固定される）
-    <section ref={ref} className="relative bg-green" style={{ height: "165vh" }}>
+    <section ref={ref} className="relative bg-green md:hidden" style={{ height: "165vh" }}>
       <div className="sticky top-0 flex h-[100svh] items-center justify-center overflow-hidden bg-green">
         <div className="mx-auto max-w-6xl px-6 text-center">
-          {lines.map((line, i) => {
-            const off = i * 0.12;
-            const lp = Math.min(1, Math.max(0, (eased - off) / (1 - off)));
-            return (
-              <span key={i} className="block overflow-hidden pb-[0.14em]">
-                <span
-                  className="font-display inline-block font-bold text-cream leading-[1.1] tracking-tight text-[2.8rem] sm:text-7xl md:text-8xl"
-                  style={{
-                    transform: `translateY(${(1 - lp) * 115}%) scale(${0.94 + lp * 0.06})`,
-                    opacity: lp,
-                    willChange: "transform, opacity",
-                  }}
-                >
-                  {line}
-                </span>
-              </span>
-            );
-          })}
+          {lines.map((line, i) => (
+            <span
+              key={i}
+              className="font-display block font-bold text-cream leading-[1.14] tracking-tight text-[2.8rem] sm:text-7xl md:text-8xl"
+              style={{
+                transition:
+                  "transform 520ms cubic-bezier(0.34,1.56,0.64,1), opacity 300ms ease-out",
+                transitionDelay: `${i * 90}ms`,
+                transform: shown ? "translateY(0) scale(1)" : "translateY(0.45em) scale(0.9)",
+                opacity: shown ? 1 : 0,
+                willChange: "transform, opacity",
+              }}
+            >
+              {line}
+            </span>
+          ))}
         </div>
       </div>
     </section>
