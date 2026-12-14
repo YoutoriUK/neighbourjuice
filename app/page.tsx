@@ -13,10 +13,17 @@ export default function Home() {
     <div>
       {/* ── Hero ─────────────────────────────────── */}
       <section className="relative flex min-h-[420px] md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+        {/* Mobile hero image */}
+        <img
+          src="/img/top-mobile.jpg"
+          alt=""
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%] md:hidden"
+        />
+        {/* Desktop hero image */}
         <img
           src="/img/cups-window.jpg"
           alt=""
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-top md:object-[50%_55%]"
+          className="absolute inset-0 -z-20 hidden h-full w-full object-cover object-[50%_55%] md:block"
         />
         <div
           className="absolute inset-0 -z-10"
