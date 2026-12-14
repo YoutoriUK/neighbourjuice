@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+      <section className="relative flex min-h-[calc(100dvh-4rem)] items-start overflow-hidden">
         {/* Mobile hero image */}
         <img
           src="/img/top-mobile.jpg"
@@ -32,7 +32,7 @@ export default function Home() {
               "linear-gradient(180deg, rgba(20,42,32,0.45) 0%, rgba(20,42,32,0.33) 42%, rgba(20,42,32,0.6) 100%)",
           }}
         />
-        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-24 sm:pt-24 lg:pt-28">
+        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-40 sm:pt-24 lg:pt-28">
           <div className="max-w-2xl mx-auto text-center">
             <div className="relative inline-block">
               <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-3 sm:mb-1 -rotate-2">
@@ -69,15 +69,14 @@ export default function Home() {
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
-        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[calc(100svh-4rem)] md:min-h-0">
+        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[calc(100dvh-4rem)] md:min-h-0">
           {/* Photo: mobile = full-bleed background with scrim; PC = right column */}
           <div className="order-1 md:order-2 absolute inset-0 md:static md:min-h-0">
             <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover object-[50%_28%] md:object-center" />
             <div className="absolute inset-0 bg-gradient-to-t from-green/95 via-green/80 to-green/55 md:hidden" />
           </div>
           <div className="relative z-10 order-2 md:order-1 px-6 sm:px-10 py-16 md:py-20 flex flex-col justify-center">
-            <p className="hidden md:block text-xs uppercase tracking-[0.25em] text-citrus font-semibold">{t.story.eyebrow}</p>
-            <h2 className="md:mt-4 text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
+            <h2 className="text-2xl md:text-3xl font-bold leading-tight md:whitespace-nowrap">{t.story.heading}</h2>
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <div>
               <Link
