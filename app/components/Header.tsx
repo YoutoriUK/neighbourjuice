@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLang } from "@/lib/i18n";
 import { copy, site } from "@/lib/content";
 
@@ -11,6 +11,17 @@ export default function Header() {
   const t = copy[lang].nav;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Mobile home at the very top: let the hero photo show through a transparent header.
+  const transparent = pathname === "/" && !scrolled && !open;
 
   const links = [
     { href: "/", label: t.home },
@@ -23,7 +34,13 @@ export default function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 bg-green border-b border-white/15">
+    <header
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        transparent
+          ? "bg-transparent border-b border-transparent md:bg-green md:border-white/15"
+          : "bg-green border-b border-white/15"
+      }`}
+    >
       <div className="mx-auto max-w-6xl px-5 h-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 shrink-0" onClick={() => setOpen(false)}>
           <span className="wordmark text-lg md:text-xl text-cream">
