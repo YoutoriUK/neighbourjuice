@@ -35,7 +35,7 @@ export default function Home() {
         <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-24 sm:pt-24 lg:pt-28">
           <div className="max-w-2xl mx-auto text-center">
             <div className="relative inline-block">
-              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2 hidden sm:block">
+              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2">
                 <CloudBubble>{t.hero.tagline}</CloudBubble>
               </span>
               <h1 className="wordmark text-white text-[2.5rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
