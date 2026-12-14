@@ -4,20 +4,25 @@ import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import { copy, site } from "@/lib/content";
 import CloudBubble from "@/app/components/CloudBubble";
+import SloganReveal from "@/app/components/SloganReveal";
 
 export default function Home() {
   const { lang } = useLang();
   const t = copy[lang];
+  const slogan =
+    lang === "ja"
+      ? ["健やかな習慣を", "いつもの日常に"]
+      : ["Healthy habits,", "woven into everyday life."];
 
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-[420px] md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
+      <section className="relative flex min-h-[calc(100svh-4rem)] items-start overflow-hidden">
         {/* Mobile hero image */}
         <img
           src="/img/top-mobile.jpg"
           alt=""
-          className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_60%] md:hidden"
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-center md:hidden"
         />
         {/* Desktop hero image */}
         <img
@@ -62,6 +67,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Slogan reveal ────────────────────────── */}
+      <SloganReveal lines={slogan} />
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
