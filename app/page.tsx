@@ -40,15 +40,15 @@ export default function Home() {
         <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-24 sm:pt-24 lg:pt-28">
           <div className="max-w-2xl mx-auto text-center">
             <div className="relative inline-block">
-              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2">
+              <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-1 -rotate-2 hidden sm:block">
                 <CloudBubble>{t.hero.tagline}</CloudBubble>
               </span>
-              <h1 className="wordmark text-white text-[2rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
+              <h1 className="wordmark text-white text-[2.5rem] sm:text-6xl lg:text-7xl leading-[0.95] whitespace-nowrap">
                 Neighbour Juice
               </h1>
             </div>
 
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
+            <div className="mt-12 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
               <Link
                 href="/menu"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
