@@ -4,15 +4,10 @@ import Link from "next/link";
 import { useLang } from "@/lib/i18n";
 import { copy, site } from "@/lib/content";
 import CloudBubble from "@/app/components/CloudBubble";
-import SloganReveal from "@/app/components/SloganReveal";
 
 export default function Home() {
   const { lang } = useLang();
   const t = copy[lang];
-  const slogan =
-    lang === "ja"
-      ? ["健やかな習慣を", "いつもの日常に"]
-      : ["Healthy habits,", "woven into everyday life."];
 
   return (
     <div>
@@ -71,9 +66,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ── Slogan reveal ────────────────────────── */}
-      <SloganReveal lines={slogan} />
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
