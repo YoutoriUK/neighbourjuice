@@ -50,7 +50,7 @@ export default function Home() {
             <div className="mt-[46px] sm:mt-6 flex flex-col sm:flex-row items-center gap-10 sm:gap-3 sm:justify-center">
               <Link
                 href="/menu"
-                className="inline-flex justify-center w-full max-w-[275px] sm:w-auto sm:max-w-none rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
+                className="inline-flex justify-center w-full max-w-[275px] sm:w-[250px] sm:max-w-none rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
               >
                 {t.hero.ctaMenu}
               </Link>
@@ -58,7 +58,7 @@ export default function Home() {
                 href={site.uberEats}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex justify-center w-full max-w-[275px] sm:w-auto sm:max-w-none rounded-full bg-[#15271a]/80 ring-1 ring-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#15271a] transition-colors"
+                className="inline-flex justify-center w-full max-w-[275px] sm:w-[250px] sm:max-w-none rounded-full bg-[#15271a]/80 ring-1 ring-white/30 px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-white hover:bg-[#15271a] transition-colors"
               >
                 {t.hero.ctaOrder}
               </a>
@@ -80,7 +80,7 @@ export default function Home() {
             <p className="mt-4 text-[15px] sm:text-base text-cream/90 max-w-md">{t.story.body}</p>
             <Link
               href="/about"
-              className="mt-7 inline-flex justify-center w-full max-w-[275px] sm:w-auto sm:max-w-none rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors"
+              className="mt-7 inline-flex justify-center w-full max-w-[275px] sm:w-[250px] sm:max-w-none rounded-full bg-citrus px-6 py-3 text-sm font-semibold text-green-deep hover:bg-white transition-colors"
             >
               {t.story.cta}
             </Link>
