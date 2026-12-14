@@ -69,7 +69,7 @@ export default function Home() {
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
-        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[460px] md:min-h-0">
+        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[calc(100svh-4rem)] md:min-h-0">
           {/* Photo: mobile = full-bleed background with scrim; PC = right column */}
           <div className="order-1 md:order-2 absolute inset-0 md:static md:min-h-0">
             <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover object-[50%_28%] md:object-center" />
