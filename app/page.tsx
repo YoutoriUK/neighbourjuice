@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-dvh md:min-h-[calc(100svh-4rem)] -mt-16 md:mt-0 items-start overflow-hidden">
+      <section className="relative flex min-h-dvh md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
         {/* Mobile hero image */}
         <img
           src="/img/top-mobile.jpg"
@@ -32,7 +32,7 @@ export default function Home() {
               "linear-gradient(180deg, rgba(20,42,32,0.45) 0%, rgba(20,42,32,0.33) 42%, rgba(20,42,32,0.6) 100%)",
           }}
         />
-        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-56 sm:pt-24 lg:pt-28">
+        <div className="w-full px-6 sm:px-10 max-w-6xl mx-auto pt-40 sm:pt-24 lg:pt-28">
           <div className="max-w-2xl mx-auto text-center">
             <div className="relative inline-block">
               <span className="pointer-events-none absolute bottom-full left-1/2 -translate-x-1/2 mb-3 sm:mb-1 -rotate-2">
