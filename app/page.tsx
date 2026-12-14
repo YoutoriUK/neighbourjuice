@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div>
       {/* ── Hero ─────────────────────────────────── */}
-      <section className="relative flex min-h-[calc(100dvh-4rem)] items-start overflow-hidden">
+      <section className="relative flex min-h-dvh md:min-h-[calc(100svh-4rem)] items-start overflow-hidden">
         {/* Mobile hero image */}
         <img
           src="/img/top-mobile.jpg"
@@ -47,7 +47,7 @@ export default function Home() {
               - Local Juice &amp; Coffee Stand -
             </p>
 
-            <div className="mt-16 sm:mt-6 flex flex-col sm:flex-row gap-10 sm:gap-3 sm:items-center sm:justify-center">
+            <div className="mt-2 sm:mt-6 flex flex-col sm:flex-row gap-10 sm:gap-3 sm:items-center sm:justify-center">
               <Link
                 href="/menu"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
@@ -69,7 +69,7 @@ export default function Home() {
 
       {/* ── About / Story band ───────────────────── */}
       <section className="bg-green text-cream">
-        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-[calc(100dvh-4rem)] md:min-h-0">
+        <div className="relative mx-auto max-w-6xl grid md:grid-cols-2 items-stretch min-h-dvh md:min-h-0">
           {/* Photo: mobile = full-bleed background with scrim; PC = right column */}
           <div className="order-1 md:order-2 absolute inset-0 md:static md:min-h-0">
             <img src="/img/menu-board.jpg" alt="" className="h-full w-full object-cover object-[50%_28%] md:object-center" />
