@@ -48,7 +48,11 @@ export default function Home() {
               </h1>
             </div>
 
-            <div className="mt-12 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
+            <p className="mt-3 whitespace-nowrap text-[11px] sm:text-sm font-medium uppercase tracking-[0.22em] text-white/85">
+              - Local Juice &amp; Coffee Stand -
+            </p>
+
+            <div className="mt-10 sm:mt-6 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-center">
               <Link
                 href="/menu"
                 className="inline-flex justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-green-deep hover:bg-cream transition-colors"
